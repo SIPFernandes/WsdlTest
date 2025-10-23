@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:tns="http://example.com/multins"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:ns1="http://example.com/ns1"
+             xmlns:ns2="http://example.com/ns2"
+             targetNamespace="http://example.com/multins">
+
+  <types>
+    <xsd:schema targetNamespace="http://example.com/ns1">
+      <xsd:element name="AddRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="a" type="xsd:int"/>
+            <xsd:element name="b" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="AddResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+
+    <xsd:schema targetNamespace="http://example.com/ns2">
+      <xsd:element name="ConcatRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="str1" type="xsd:string"/>
+            <xsd:element name="str2" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConcatResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="result" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="AddRequestMessage">
+    <part name="parameters" element="ns1:AddRequest"/>
+  </message>
+  <message name="AddResponseMessage">
+    <part name="parameters" element="ns1:AddResponse"/>
+  </message>
+
+  <message name="ConcatRequestMessage">
+    <part name="parameters" element="ns2:ConcatRequest"/>
+  </message>
+  <message name="ConcatResponseMessage">
+    <part name="parameters" element="ns2:ConcatResponse"/>
+  </message>
+
+  <portType name="MultiNamespacePortType">
+    <operation name="Add">
+      <input message="tns:AddRequestMessage"/>
+      <output message="tns:AddResponseMessage"/>
+    </operation>
+    <operation name="Concat">
+      <input message="tns:ConcatRequestMessage"/>
+      <output message="tns:ConcatResponseMessage"/>
+    </operation>
+  </portType>
+
+  <binding name="MultiNamespaceBinding" type="tns:MultiNamespacePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="Add">
+      <soap:operation soapAction="http://example.com/multinssoap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="Concat">
+      <soap:operation soapAction="http://example.com/multins/ <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="MultiNamespaceService">
+    <port name="MultiNamespacePort" binding="tns:MultiNamespaceBinding">
+      <soap:address location="http://localhost:8080/multins"/>
+    </port>
+  </service>
+</definitions>
